@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>慕课刷手</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: 'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif;
+      }
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 14px 16px 12px;
+        background: #fafafa;
+        color: #222;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #1f1f1f;
+          color: #eee;
+        }
+        .row {
+          border-bottom-color: #333;
+        }
+        .hint {
+          color: #888;
+        }
+        button {
+          background: #2a2a2a;
+          color: #eee;
+          border-color: #444;
+        }
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 10px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .row:last-of-type {
+        border-bottom: none;
+      }
+      .label {
+        font-size: 13px;
+      }
+      .sub {
+        font-size: 11px;
+        color: #888;
+        margin-top: 2px;
+      }
+      /* iOS-style switch */
+      .switch {
+        position: relative;
+        width: 36px;
+        height: 20px;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        inset: 0;
+        background: #ccc;
+        border-radius: 20px;
+        transition: 0.2s;
+        cursor: pointer;
+      }
+      .slider::before {
+        content: '';
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        width: 16px;
+        height: 16px;
+        background: #fff;
+        border-radius: 50%;
+        transition: 0.2s;
+      }
+      .switch input:checked + .slider {
+        background: #3b82f6;
+      }
+      .switch input:checked + .slider::before {
+        transform: translateX(16px);
+      }
+      .actions {
+        margin-top: 10px;
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        flex: 1;
+        padding: 6px 8px;
+        font-size: 12px;
+        border: 1px solid #ddd;
+        background: #fff;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #f0f0f0;
+      }
+      .hint {
+        font-size: 11px;
+        color: #666;
+        margin-top: 10px;
+        line-height: 1.5;
+      }
+      .domain-status {
+        font-size: 11px;
+        margin-top: 6px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #e0f2fe;
+        color: #075985;
+      }
+      .domain-status.inactive {
+        background: #fef2f2;
+        color: #991b1b;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>慕课刷手 · MOOC Helper</h1>
+
+    <div class="row">
+      <div>
+        <div class="label">绕过可见性检测</div>
+        <div class="sub">切标签 / 最小化时视频不暂停</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="bypassEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="label">答题通知</div>
+        <div class="sub">弹窗出现时发 Windows 通知</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="notifyEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="label">声音提示</div>
+        <div class="sub">通知同时播放提示音</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="soundEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div>
+        <div class="label">调试模式</div>
+        <div class="sub">控制台打印可疑弹窗（用于完善选择器）</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="debugEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="testBtn">测试通知</button>
+      <button id="openMoocBtn">打开 MOOC</button>
+    </div>
+
+    <div class="domain-status" id="domainStatus">检测当前页面…</div>
+
+    <div class="hint">
+      仅在 icourse163.org / study.163.com 生效。
+      首次开启声音可能需要先在 MOOC 页面点一下任意位置以激活音频。
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
